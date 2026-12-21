@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyTogether — платформа для совместного изучения</title>
+  <script>
+    // Тема применяется до отрисовки страницы, чтобы не было мигания
+    (function () {
+      try {
+        var saved = localStorage.getItem('st_theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 21V11l7 5 7-5v10' stroke='white' stroke-width='2.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 18V7l8 5 8-5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">Study<strong>Together</strong></span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Навигация"></nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема"></button>
+        <div class="user-picker">
+          <label for="user-select" class="sr-only">Текущий пользователь</label>
+          <select id="user-select" aria-label="Выбрать студентов"></select>
+          <span class="admin-badge" id="admin-badge" hidden></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-login-btn">Войти как админ</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="admin-logout-btn" hidden>Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="page" aria-live="polite">
+    <div class="skeleton-page">
+      <div class="skeleton skeleton-line w-40"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-root" class="toast-root" role="status" aria-live="assertive"></div>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>
